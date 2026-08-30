@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forex Brotherz - Smart Trading. Stronger Profits.</title>
+<style>
+  :root{
+    --bg: #060b18;
+    --bg-panel: #0c1428;
+    --bg-panel-2: #0a1122;
+    --border: #1c2740;
+    --blue: #2f6bff;
+    --blue-light: #4f8bff;
+    --gold: #d4af37;
+    --text: #ffffff;
+    --text-dim: #9aa5bb;
+    --green: #2ecc71;
+    --red: #ff4d4d;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+
+  /* Top bar */
+  .topbar{
+    background:#050a15;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    color:var(--text-dim);
+  }
+  .topbar .container{
+    display:flex;justify-content:space-between;align-items:center;height:42px;
+  }
+  .topbar .left, .topbar .right{display:flex;align-items:center;gap:22px;}
+  .topbar .left span, .topbar .right a{display:flex;align-items:center;gap:6px;}
+  .btn-register{
+    background:var(--blue);color:#fff;padding:6px 16px;border-radius:6px;font-weight:600;
+  }
+
+  /* Header / nav */
+  header.main{
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+  }
+  header.main .container{
+    display:flex;align-items:center;justify-content:space-between;height:90px;
+  }
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{
+    width:60px;height:60px;border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, #3a4560, #0c1428 70%);
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;color:var(--gold);
+  }
+  .logo-text .name{
+    font-size:22px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(90deg,#e9c766,#fff8dd,#c99a3a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .logo-text .tag{font-size:10px;letter-spacing:2px;color:var(--text-dim);}
+
+  nav.primary ul{display:flex;gap:34px;align-items:center;font-size:15px;}
+  nav.primary a{color:var(--text-dim);font-weight:500;}
+  nav.primary li.active a{color:var(--blue-light);}
+  nav.primary a:hover{color:#fff;}
+  .caret{font-size:10px;margin-left:4px;}
+
+  /* Hero */
+  .hero{
+    padding:70px 0 40px;
+    background: linear-gradient(180deg, #060b18 0%, #060b18 100%);
+  }
+  .hero .container{
+    display:grid;
+    grid-template-columns: 1.1fr 1.4fr 0.9fr;
+    gap:40px;
+    align-items:start;
+  }
+  .hero h1{
+    font-size:44px;
+    line-height:1.15;
+    font-weight:800;
+    letter-spacing:0.5px;
+  }
+  .hero h1 .accent{color:var(--blue-light);}
+  .hero p.lead{
+    color:var(--text-dim);
+    margin-top:20px;
+    font-size:15.5px;
+    max-width:420px;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:28px;}
+  .btn{
+    padding:13px 24px;border-radius:8px;font-weight:700;font-size:14.5px;
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-outline{background:transparent;color:#fff;border:1px solid #3a4560;}
+
+  .hero-trust{
+    display:flex;gap:34px;margin-top:36px;flex-wrap:wrap;
+  }
+  .hero-trust div{
+    display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--text-dim);
+  }
+  .hero-trust strong{display:block;color:#fff;font-size:13px;}
+
+  .hero-art{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    min-height:340px;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(60,90,180,0.35), transparent 60%),
+      linear-gradient(145deg,#0a1330,#050914);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--border);
+  }
+  .hero-art .globe{
+    font-size:120px;
+    opacity:0.85;
+  }
+  .hero-art::after{
+    content:"🐂  vs  🐻";
+    position:absolute;
+    font-size:22px;
+    color:var(--text-dim);
+    bottom:16px;
+  }
+
+  .hero-features{display:flex;flex-direction:column;gap:22px;}
+  .feature-row{display:flex;gap:14px;align-items:flex-start;}
+  .feature-icon{
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:18px;color:var(--blue-light);
+    background:var(--bg-panel);
+  }
+  .feature-row h4{font-size:14.5px;margin-bottom:2px;}
+  .feature-row p{font-size:12.5px;color:var(--text-dim);}
+
+  /* Live market ticker */
+  .ticker{
+    background:var(--bg-panel-2);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:14px 0;
+    font-size:13.5px;
+  }
+  .ticker .container{
+    display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+  }
+  .ticker .live{color:var(--blue-light);font-weight:700;letter-spacing:1px;font-size:12px;}
+  .ticker .pair{display:flex;gap:6px;color:var(--text-dim);}
+  .ticker .pair b{color:#fff;font-weight:600;}
+  .up{color:var(--green);}
+  .down{color:var(--red);}
+  .ticker .view-all{margin-left:auto;color:var(--blue-light);font-weight:600;white-space:nowrap;}
+
+  /* Section generic */
+  section{padding:50px 0;}
+  .panel{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  h2.panel-title{font-size:19px;margin-bottom:18px;}
+
+  /* three column layout: services / why choose / news */
+  .grid-3{
+    display:grid;
+    grid-template-columns: 0.85fr 1.5fr 1fr;
+    gap:22px;
+    align-items:start;
+  }
+  .service-list li a{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--border);
+    color:#dfe4ee;font-size:14.5px;
+  }
+  .service-list li:last-child a{border-bottom:none;}
+  .service-list li a:hover{color:var(--blue-light);}
+  .service-icon-inline{margin-right:10px;color:var(--blue-light);}
+  .view-all-btn{
+    display:block;text-align:center;margin-top:16px;
+    background:var(--blue);padding:11px;border-radius:8px;font-weight:700;font-size:14px;
+  }
+
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .why-card{
+    background:var(--bg-panel-2);border:1px solid var(--border);border-radius:8px;
+    padding:16px;display:flex;gap:12px;
+  }
+  .why-card .ic{
+    width:38px;height:38px;border-radius:50%;background:#0f1c3a;
+    display:flex;align-items:center;justify-content:center;color:var(--blue-light);flex-shrink:0;
+  }
+  .why-card h4{font-size:14px;margin-bottom:4px;}
+  .why-card p{font-size:12.5px;color:var(--text-dim);}
+
+  .cta-strip{
+    margin-top:18px;
+    background:linear-gradient(90deg,#0d1830,#0a1122);
+    border:1px solid var(--border);border-radius:8px;
+    padding:18px 22px;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+  }
+  .cta-strip h4{font-size:15px;margin-bottom:2px;}
+  .cta-strip p{font-size:12.5px;color:var(--text-dim);}
+  .cta-strip .right-cta{display:flex;align-items:center;gap:16px;}
+
+  .news-item{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:12px 0;border-bottom:1px solid var(--border);gap:10px;
+  }
+  .news-item:last-child{border-bottom:none;}
+  .news-item .flag{font-size:20px;}
+  .news-item .info{flex:1;}
+  .news-item .info h5{font-size:13.5px;margin-bottom:2px;}
+  .news-item .info span{font-size:11.5px;color:var(--text-dim);}
+  .badge-high{
+    background:rgba(255,77,77,0.12);color:var(--red);
+    border:1px solid rgba(255,77,77,0.4);
+    font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:5px;
+    white-space:nowrap;
+  }
+  .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .panel-header a{color:var(--blue-light);font-size:13px;font-weight:600;}
+
+  /* Feature cards row */
+  .feature-cards{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .feature-card{
+    background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px;
+  }
+  .feature-card .ic{
+    width:42px;height:42px;border-radius:10px;background:#0f1c3a;
+    display:flex;align-items:center;justify-content:center;color:var(--blue-light);
+    margin-bottom:14px;font-size:18px;
+  }
+  .feature-card h4{font-size:16px;margin-bottom:6px;}
+  .feature-card p{font-size:13px;color:var(--text-dim);margin-bottom:14px;}
+  .feature-card .link{color:var(--blue-light);font-weight:600;font-size:13.5px;}
+  .sparkline{height:34px;margin:6px 0;opacity:0.7;}
+
+  /* Domain hosting */
+  .domain-panel{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;
+  }
+  .domain-panel .left{display:flex;gap:16px;align-items:center;}
+  .domain-panel .globe-ic{
+    width:54px;height:54px;border-radius:50%;background:#0f1c3a;
+    display:flex;align-items:center;justify-content:center;color:var(--blue-light);font-size:24px;flex-shrink:0;
+  }
+  .domain-panel h3{font-size:19px;margin-bottom:6px;}
+  .domain-panel p{font-size:13px;color:var(--text-dim);}
+  .domain-search{display:flex;gap:10px;margin-top:18px;}
+  .domain-search input{
+    flex:1;background:var(--bg-panel-2);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;color:#fff;font-size:14px;
+  }
+  .domain-search button{
+    background:var(--blue);color:#fff;border:none;padding:0 22px;border-radius:8px;font-weight:700;cursor:pointer;
+  }
+  .tld-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  .tld{
+    background:var(--bg-panel-2);border:1px solid var(--border);border-radius:8px;
+    padding:8px 14px;font-size:13px;
+  }
+  .tld b{color:var(--blue-light);}
+  .included-list{list-style:none;}
+  .included-list li{
+    display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:10px;color:#dfe4ee;
+  }
+  .included-list li::before{content:"✓";color:var(--green);font-weight:700;}
+  .server-graphic{
+    display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:10px;
+  }
+  .server-graphic .shield{font-size:34px;color:var(--blue-light);}
+
+  /* Footer */
+  footer{
+    background:#040810;
+    border-top:1px solid var(--border);
+    padding:50px 0 20px;
+    font-size:13.5px;
+    color:var(--text-dim);
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 0.9fr 0.9fr 0.9fr 0.9fr 1.2fr;
+    gap:24px;
+  }
+  .footer-grid h4{color:#fff;font-size:14px;margin-bottom:14px;}
+  .footer-grid li{margin-bottom:9px;}
+  .footer-grid li a:hover{color:#fff;}
+  .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .social-row{display:flex;gap:10px;margin-top:14px;}
+  .social-row a{
+    width:34px;height:34px;border-radius:50%;background:var(--bg-panel);
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--border);
+  }
+  .newsletter{display:flex;margin-top:14px;gap:8px;}
+  .newsletter input{
+    flex:1;background:var(--bg-panel);border:1px solid var(--border);border-radius:6px;
+    padding:9px 12px;color:#fff;font-size:13px;
+  }
+  .newsletter button{
+    background:var(--blue);border:none;color:#fff;padding:0 16px;border-radius:6px;font-weight:700;cursor:pointer;
+  }
+  .footer-bottom{
+    text-align:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--border);
+    font-size:12.5px;
+  }
+
+  @media (max-width: 1024px){
+    .hero .container{grid-template-columns:1fr;}
+    .grid-3{grid-template-columns:1fr;}
+    .feature-cards{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .domain-panel{grid-template-columns:1fr;}
+    nav.primary{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="left">
+        <span>✉ support@forexbrotherz.com</span>
+        <span>📞 +971 50 123 4567</span>
+      </div>
+      <div class="right">
+        <a href="#">🎧 Live Chat</a>
+        <a href="#">👤 Login</a>
+        <a href="#" class="btn-register">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main">
+    <div class="container">
+      <div class="logo">
+        <div class="logo-mark">🐂🌍🐻</div>
+        <div class="logo-text">
+          <div class="name">FOREX BROTHERZ</div>
+          <div class="tag">FOREX AT ITS BEST</div>
+        </div>
+      </div>
+      <nav class="primary">
+        <ul>
+          <li class="active"><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services <span class="caret">▾</span></a></li>
+          <li><a href="#">Education <span class="caret">▾</span></a></li>
+          <li><a href="#">Tools <span class="caret">▾</span></a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>SMART TRADING.<br>STRONGER <span class="accent">PROFITS.</span></h1>
+        <p class="lead">Forex Brotherz is your trusted partner in the forex market. We trade for investors, provide accurate signals, powerful EAs, in-depth analysis and world-class education.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary">Start Trading →</a>
+          <a href="#" class="btn btn-outline">Explore Services →</a>
+        </div>
+        <div class="hero-trust">
+          <div>🛡️<div><strong>Trusted by 10,000+</strong>Clients</div></div>
+          <div>🏆<div><strong>5+ Years</strong>Trading Excellence</div></div>
+          <div>🔒<div><strong>Secure &amp; Regulated</strong>Funds Safety</div></div>
+        </div>
+      </div>
+
+      <div class="hero-art"><div class="globe">🌐</div></div>
+
+      <div class="hero-features">
+        <div class="feature-row">
+          <div class="feature-icon">👥</div>
+          <div><h4>Trade for Investors</h4><p>We manage capital with professional risk management.</p></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">📶</div>
+          <div><h4>Accurate Signals</h4><p>High probability signals delivered daily.</p></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">📈</div>
+          <div><h4>Market Analysis</h4><p>Daily technical &amp; fundamental analysis.</p></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">🤖</div>
+          <div><h4>Powerful EAs</h4><p>Automated trading solutions for consistent results.</p></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">🎓</div>
+          <div><h4>Forex Education</h4><p>Learn, grow and trade like a professional.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="container">
+      <span class="live">LIVE MARKET</span>
+      <span class="pair">EUR/USD <b>1.08245</b> <span class="up">+0.24%</span></span>
+      <span class="pair">GBP/USD <b>1.26532</b> <span class="down">-0.15%</span></span>
+      <span class="pair">XAU/USD <b>2337.65</b> <span class="up">+0.35%</span></span>
+      <span class="pair">USD/JPY <b>156.643</b> <span class="down">-0.10%</span></span>
+      <span class="pair">BTC/USD <b>66,245.12</b> <span class="up">+0.78%</span></span>
+      <a href="#" class="view-all">View All Markets ›</a>
+    </div>
+  </div>
+
+  <!-- Services / Why choose / News -->
+  <section>
+    <div class="container grid-3">
+
+      <div class="panel">
+        <h2 class="panel-title">Our Services</h2>
+        <ul class="service-list">
+          <li><a href="#"><span><span class="service-icon-inline">👥</span>Trade for Investors</span> ›</a></li>
+          <li><a href="#"><span><span class="service-icon-inline">📶</span>Forex Signals</span> ›</a></li>
+          <li><a href="#"><span><span class="service-icon-inline">📊</span>Market Analysis</span> ›</a></li>
+          <li><a href="#"><span><span class="service-icon-inline">⚙️</span>Expert Advisors (EAs)</span> ›</a></li>
+          <li><a href="#"><span><span class="service-icon-inline">🎓</span>Forex Education</span> ›</a></li>
+          <li><a href="#"><span><span class="service-icon-inline">💎</span>VIP Membership</span> ›</a></li>
+        </ul>
+        <a href="#" class="view-all-btn">View All Services</a>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Why Choose Forex Brotherz?</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="ic">👤</div>
+            <div><h4>Professional Team</h4><p>Experienced traders and analysts working for your success.</p></div>
+          </div>
+          <div class="why-card">
+            <div class="ic">📈</div>
+            <div><h4>Proven Strategies</h4><p>Data-driven strategies with consistent performance.</p></div>
+          </div>
+          <div class="why-card">
+            <div class="ic">🛡️</div>
+            <div><h4>Secure &amp; Transparent</h4><p>Your capital is safe with us. We value trust.</p></div>
+          </div>
+          <div class="why-card">
+            <div class="ic">🎧</div>
+            <div><h4>24/7 Support</h4><p>We are here to assist you anytime, anywhere.</p></div>
+          </div>
+        </div>
+        <div class="cta-strip">
+          <div><h4>Ready to Grow Your Capital?</h4><p>Join thousands of successful traders and investors.</p></div>
+          <div class="right-cta">
+            <a href="#" class="btn btn-primary">Join Now</a>
+            <span style="font-size:22px;">📈</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" style="margin-bottom:0;">High Impact News</h2>
+          <a href="#">View All News ›</a>
+        </div>
+        <div class="news-item">
+          <span class="flag">🇺🇸</span>
+          <div class="info"><h5>Non-Farm Payrolls (NFP)</h5><span>May 17, 2024 – 13:30 (GMT)</span></div>
+          <span class="badge-high">HIGH</span>
+        </div>
+        <div class="news-item">
+          <span class="flag">🇺🇸</span>
+          <div class="info"><h5>CPI m/m</h5><span>May 15, 2024 – 13:30 (GMT)</span></div>
+          <span class="badge-high">HIGH</span>
+        </div>
+        <div class="news-item">
+          <span class="flag">🇬🇧</span>
+          <div class="info"><h5>BOE Interest Rate Decision</h5><span>May 16, 2024 – 11:00 (GMT)</span></div>
+          <span class="badge-high">HIGH</span>
+        </div>
+        <div class="news-item">
+          <span class="flag">🇪🇺</span>
+          <div class="info"><h5>ECB Interest Rate Decision</h5><span>May 6, 2024 – 12:15 (GMT)</span></div>
+          <span class="badge-high">HIGH</span>
+        </div>
+        <div class="news-item">
+          <span class="flag">🇺🇸</span>
+          <div class="info"><h5>PPI m/m</h5><span>May 14, 2024 – 13:30 (GMT)</span></div>
+          <span class="badge-high">HIGH</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Feature cards -->
+  <section style="padding-top:0;">
+    <div class="container feature-cards">
+      <div class="feature-card">
+        <div class="ic">📶</div>
+        <h4>Forex Signals</h4>
+        <p>Daily accurate signals with high win rate probability.</p>
+        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,20 15,15 30,22 45,10 60,18 75,6 90,14 100,5" fill="none" stroke="#2f6bff" stroke-width="2"/></svg>
+        <a href="#" class="link">View Signals →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ic">📊</div>
+        <h4>Market Analysis</h4>
+        <p>Technical &amp; fundamental analysis to stay ahead.</p>
+        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,10 15,18 30,8 45,20 60,12 75,24 90,14 100,22" fill="none" stroke="#ff4d4d" stroke-width="2"/></svg>
+        <a href="#" class="link">View Analysis →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ic">🤖</div>
+        <h4>Expert Advisors (EAs)</h4>
+        <p>Powerful automated trading bots for all market conditions.</p>
+        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,22 15,16 30,20 45,10 60,14 75,6 90,12 100,4" fill="none" stroke="#2f6bff" stroke-width="2"/></svg>
+        <a href="#" class="link">View EAs →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ic">🎓</div>
+        <h4>Forex Education</h4>
+        <p>Learn trading from basics to advanced strategies.</p>
+        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,18 15,10 30,16 45,6 60,20 75,12 90,22 100,8" fill="none" stroke="#4f8bff" stroke-width="2"/></svg>
+        <a href="#" class="link">Start Learning →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Domain & hosting -->
+  <section style="padding-top:0;">
+    <div class="container panel domain-panel">
+      <div>
+        <div class="left">
+          <div class="globe-ic">🌐</div>
+          <div>
+            <h3>Get Your Domain &amp; Hosting</h3>
+            <p>Secure your professional identity online. Get your domain and hosting with us.</p>
+          </div>
+        </div>
+        <div class="domain-search">
+          <input type="text" placeholder="yourdomain.com">
+          <button>Search Domain</button>
+        </div>
+        <div class="tld-row">
+          <div class="tld">.com <b>$12.99/yr</b></div>
+          <div class="tld">.net <b>$14.99/yr</b></div>
+          <div class="tld">.org <b>$13.99/yr</b></div>
+          <div class="tld">.co <b>$24.99/yr</b></div>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:14px;margin-bottom:14px;">Included with Hosting</h4>
+        <ul class="included-list">
+          <li>Free SSL Certificate</li>
+          <li>Daily Backups</li>
+          <li>24/7 Support</li>
+          <li>99.9% Uptime</li>
+        </ul>
+        <div class="server-graphic"><span class="shield">🛡️</span><span style="font-size:34px;">🖥️</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-mark" style="width:48px;height:48px;font-size:8px;">🐂🌍🐻</div>
+          <div>
+            <div class="name" style="font-size:17px;">FOREX BROTHERZ</div>
+            <div class="tag" style="font-size:9px;">FOREX AT ITS BEST</div>
+          </div>
+        </div>
+        <p>Forex Brotherz is your trusted partner in the forex market.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Trade for Investors</a></li>
+          <li><a href="#">Forex Signals</a></li>
+          <li><a href="#">Market Analysis</a></li>
+          <li><a href="#">Expert Advisors (EAs)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Education</h4>
+        <ul>
+          <li><a href="#">All Courses</a></li>
+          <li><a href="#">Webinars</a></li>
+          <li><a href="#">Trading Guides</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Risk Disclosure</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <div class="social-row">
+          <a href="#">📘</a><a href="#">📷</a><a href="#">▶️</a><a href="#">✈️</a><a href="#">🐦</a>
+        </div>
+        <h4 style="margin-top:20px;">Subscribe to Our Newsletter</h4>
+        <div class="newsletter">
+          <input type="email" placeholder="Enter your email">
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © 2024 Forex Brotherz. All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
